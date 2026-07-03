@@ -8,6 +8,6 @@
     "youtube-transcript": "^1.2.1"
   },
   "devDependencies": {
-    "netlify-cli": "^23.15.1"
+    "netlify-cli": "^26.1.0"
   }
 }
