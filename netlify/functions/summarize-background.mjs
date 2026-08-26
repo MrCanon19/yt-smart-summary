@@ -229,7 +229,7 @@ Przeanalizuj transkrypt i odpowiedz WYŁĄCZNIE w poniższym formacie. Bez wstę
 3. [praktyczna wskazówka, ważny cytat lub kluczowy fakt]`;
 
   const chat = await groq.chat.completions.create({
-    model: "llama-3.3-70b-versatile",
+    model: "openai/gpt-oss-120b",
     messages: [{ role: "user", content: prompt }],
     max_tokens: 2048,
     temperature: 0.3,
