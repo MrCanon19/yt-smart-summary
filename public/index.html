@@ -584,18 +584,23 @@
       if (ulMatch) {
         if (listType === 'ol') flushList();
         listType = 'ul';
-        listItems.push(escHtml(ulMatch[1]));
+        listItems.push(inline(ulMatch[1]));
       } else if (olMatch) {
         if (listType === 'ul') flushList();
         listType = 'ol';
-        listItems.push(escHtml(olMatch[1]));
+        listItems.push(inline(olMatch[1]));
       } else {
         flushList();
-        blocks.push(`<p>${escHtml(line)}</p>`);
+        blocks.push(`<p>${inline(line)}</p>`);
       }
     }
     flushList();
     return blocks.join('');
+  }
+
+  // **pogrubienie** z odpowiedzi modelu jako <strong>, bez widocznych gwiazdek.
+  function inline(s) {
+    return escHtml(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   }
 
   function escHtml(s) {
@@ -608,6 +613,7 @@
     return md
       .replace(/^## (.+)$/gm, '$1')
       .replace(/^[-*] (.+)$/gm, '• $1')
+      .replace(/\*\*(.+?)\*\*/g, '$1')
       .replace(/\n{3,}/g, '\n\n')
       .trim();
   }
